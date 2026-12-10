@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "A Close Passage of HD 326267 Past HD 150698 About 198,000 Years Ago in Gaia DR4"
+message: "If you use this dataset, scripts, or manuscript, please cite it as below."
+authors:
+  - family-names: "Jiménez Alba"
+    given-names: "David"
+    affiliation: "Independent Researcher, Spain"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: "MIT"
+repository-code: "https://github.com/Belzedar94/hd-150698-hd-326267-flyby"

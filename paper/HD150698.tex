@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{geometry,graphicx,amsmath,booktabs,amssymb,microtype}
+\geometry{left=29mm,right=29mm,top=23mm,bottom=23mm,footskip=11mm}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000\widowpenalty=10000
+\newcommand{\arc}{^{\prime\prime}}
+\usepackage[hidelinks,unicode,pdftitle={A close passage of HD 326267 past HD 150698},pdfauthor={David Jiménez Alba},pdfsubject={Gaia DR4 and stellar dynamics}]{hyperref}
+\newcommand{\sect}[2]{\par\pdfbookmark[1]{#1 #2}{s#1}\noindent{\large\bfseries #1\quad #2\par}\nobreak\vspace{6pt}\noindent\ignorespaces}
+\newcommand{\sub}[1]{\par\addvspace{11pt}\noindent{\bfseries #1\par}\nobreak\vspace{3pt}\noindent\ignorespaces}
+\newcommand{\head}[2]{\par\pdfbookmark[1]{#1}{#2}\noindent{\large\bfseries #1\par}\nobreak\vspace{5pt}\noindent\ignorespaces}
+\newcommand{\fig}[3]{\par\vspace{12pt}\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.99\linewidth]{#2.pdf}\par\vspace{4pt}
+\raggedright\fontsize{9.1}{11.1}\selectfont\textbf{Fig.~#1.} #3\par\end{minipage}\par\vspace{11pt}}
+\newcommand{\tabletop}[2]{\par\vspace{11pt}\noindent\begin{minipage}{\linewidth}
+{\raggedright\fontsize{9.1}{11.1}\selectfont\textbf{Table~#1.} #2\par}\vspace{5pt}
+\centering\fontsize{9.6}{11.6}\selectfont\renewcommand{\arraystretch}{1.12}}
+\newcommand{\tnote}[1]{\par\vspace{4pt}{\raggedright\fontsize{9.1}{11.1}\selectfont #1\par}}
+\newcommand{\tableend}{\end{minipage}\par\vspace{11pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.2em\href{#1}{#2}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\fontsize{17}{20}\selectfont A close passage of HD\,326267 past HD\,150698\\[3pt] about 198\,000 years ago\par}
+\vspace{7pt}{\large David Jim\'enez Alba\par}
+\vspace{4pt}5 December 2026 \quad $\cdot$ \quad Draft for review\par
+\end{center}
+\vspace{3pt}
+\begin{quotation}\small\noindent
+HD\,150698 and HD\,326267 are now 14.6\,pc apart. Their motions place them within a fraction of a parsec of one another about 198\,kyr ago, at a relative speed of 72\,km\,s$^{-1}$. The principal uncertainty is how to assign a space velocity to HD\,150698. Its M6 companion is moving outwards at nearly the projected escape speed. The measured transverse motion requires a total mass above $1.61\,M_\odot$ for a bound pair at the nominal astrometry. We integrate the three stars backwards and vary the absolute velocity scale, the unseen separation and radial motion of the companion, and the velocity of the primary relative to a possible inner barycentre. The median miss distance ranges from 0.049 to 0.175\,pc across these experiments. If the wide pair is bound and the measured motions trace the two centres of mass, the companion itself passed within a few hundred au of the primary roughly 3.3\,kyr ago. This last prediction is sensitive to small changes in transverse velocity.
+\end{quotation}
+
+\vspace{6pt}
+\sect{1}{Selection of the encounter}
+The stars that passed closest to each other in the recent past need no longer be neighbours. Hansen (2022) searched for ongoing encounters between stars with heliocentric distances differing by less than 0.5\,pc. The present distances of HD\,150698 and HD\,326267 differ by nearly 7\,pc. A search in velocity as well as position brings the two stars together.
+
+We started with 3\,227 nearby stars from the radial-velocity catalogue of Soubiran et al.\ (2018) matched to Gaia DR4. We used the published line shifts and unadjusted catalogue parallaxes for this first pass. For each of the 5\,205\,151 pairs we minimised $|\boldsymbol r+t\boldsymbol v|$, where $\boldsymbol r$ and $\boldsymbol v$ are the present relative position and velocity. Of the pairs with a minimum in the past 0.5\,Myr, 494 came within 1\,pc. The smallest nominal distance, 0.01988\,pc, was that of HIP\,81910 and HIP\,82434. This ranking selected the target. The sample is incomplete, and a minimum selected from millions of pairs is particularly sensitive to measurement error.
+
+We denote HD\,150698 by A, the companion HIP\,81910\,B identified by Deacon et al.\ (2014) by B, and HD\,326267 by C. Our quantity of interest is the minimum separation of A and C. Replacing A by the centre of mass of A and B changes that quantity even when the present position of the centre is known accurately.
+
+The difficulty can be seen from the rectilinear estimates
+\[
+ t_*=-\frac{\boldsymbol r\cdot\boldsymbol v}{|\boldsymbol v|^2},
+ \qquad d_*=\frac{|\boldsymbol r\times\boldsymbol v|}{|\boldsymbol v|}.
+\]
+A change of only 0.1\,km\,s$^{-1}$ perpendicular to the relative motion displaces a trajectory by 0.020\,pc in 198\,kyr. That displacement is as large as the entire nominal miss distance. The same error along the relative motion changes the epoch by only about 280\,yr. This difference motivates treating the date and the minimum separation separately.
+
+\newpage
+\sect{2}{What the velocities measure}
+We used the five astrometric parameters at J2017.5 with their published covariance matrices. Table~1 gives the inputs before subtracting the tentative Gaia parallax biases of $-0.0553$, $-0.0520$ and $-0.0568$\,mas for A, B and C. We also tested the catalogue parallaxes without the light-time correction. The adjustments are several times the formal uncertainties for A and C.
+
+\tabletop{1}{Gaia DR4 astrometry and radial velocities. The second line for each star gives its source identifier.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Star & $\varpi$ (mas) & $\mu_{\alpha*}$ (mas\,yr$^{-1}$) & $\mu_\delta$ (mas\,yr$^{-1}$) & RV (km\,s$^{-1}$)\\
+\midrule
+A & $21.317\pm0.012$ & $-19.422$ & $-101.664$ & $48.316\pm0.116$\\
+\multicolumn{5}{l}{\footnotesize 6034115964943993472}\\
+B & $21.301\pm0.042$ & $-26.146$ & $-100.746$ & \ldots\\
+\multicolumn{5}{l}{\footnotesize 6034115660024463744}\\
+C & $25.026\pm0.009$ & $+5.389$ & $-396.472$ & $28.744\pm0.147$\\
+\multicolumn{5}{l}{\footnotesize 5964441012608792192}\\
+\bottomrule
+\end{tabular*}
+\tnote{We retained 36 and 19 valid epoch velocities for A and C. None of the 30 entries for B passed validation. We excluded the rejected velocity in the auxiliary RVS table.}
+\tableend
+\noindent
+The ground-based velocities of A and C are 48.266 and 28.604\,km\,s$^{-1}$, from six and two measurements, respectively. The scatter of repeated spectra is a poor guide to the difference between a line shift and a centre-of-mass velocity. Six HARPS measurements of C with the K5 mask cluster near 28.67\,km\,s$^{-1}$. We excluded a 5\,s exposure reduced with a different mask. Some archival observations may also enter the catalogue means.
+
+\fig{1}{drift}{Velocities of A from ESO pipeline cross-correlations and the California Legacy Survey (Rosenthal et al. 2021). We subtract each segment's mean for display. Colours separate instrument configurations within each panel. The lines have a common fitted slope. Bars show the quoted measurement errors.}
+We fitted 90 CORALIE and 22 HIRES measurements with a common slope and five independent intercepts. The three CORALIE segments contain 50, 8 and 32 spectra, split at MJD 54\,200 and 56\,900. The two HIRES configurations contain 17 and 5 observations. We iterated weighted least squares seven times, adding the positive part of each segment's residual variance less its mean quoted variance to the individual variances.
+
+\newpage
+\sect{3}{Velocity stability and the wide companion}
+The common slope is $+1.08\pm0.24$\,m\,s$^{-1}$\,yr$^{-1}$, with the error estimated by clustering residual scores in 25 one-year bins. Omitting one season at a time gives $+0.89$ to $+1.32$. The separate slopes are $+1.50\pm0.33$ for CORALIE and $+0.68\pm0.32$ for HIRES. Two of 16 comparison stars observed with the last CORALIE configuration have slopes at least as positive as A in that configuration. A slope alone gives little evidence for an additional companion.
+
+The overlapping HIRES reduction of Teklu et al.\ (2025) gives $+0.86\pm0.28$ after nightly zero-point correction. Only nine of 24 entries have positive $S$ indices and pass both H and K extraction checks. On those nine, fitting separate coefficients of $S$ before and after the detector change shifts the slope from $+0.73$ to $-1.18$. With four residual degrees of freedom the sign depends on individual observations. The constant proper-motion statistics in the Hipparcos--Gaia catalogue are $\chi^2=0.45$ for A and 0.05 for C (two degrees of freedom each, Brandt 2021). We therefore allow for a velocity offset without assigning a cause to the trend.
+
+The known companion cannot generate the full slope. At fixed projected separation, the line-of-sight acceleration $GM_{\rm B}|z|/(s^2+z^2)^{3/2}$ peaks at $|z|=s/\sqrt{2}$. For $M_{\rm B}=0.178\,M_\odot$ the maximum is 0.008\,m\,s$^{-1}$\,yr$^{-1}$. Perspective acceleration contributes a further 0.012\,m\,s$^{-1}$\,yr$^{-1}$. Both are small compared with the measured trend.
+
+\sub{A lower bound on the mass}
+At the distance of A, B lies $s=1\,251.5$\,au away in projection. Transforming the proper motions to a common tangent plane and removing perspective motion gives $v_\perp=1.510$\,km\,s$^{-1}$. For a line-of-sight separation $z$ and relative velocity $w$ along the same axis, negative orbital energy requires
+\[
+ M > \frac{\sqrt{s^2+z^2}\,(v_\perp^2+w^2)}{2G}
+ \ \geq\ \frac{s\,v_\perp^2}{2G}=1.607\,M_\odot .
+\]
+The last expression spans 1.582--1.633\,$M_\odot$ in the central 95 per cent of 100\,000 astrometric draws. At $1.65\,M_\odot$, the nominal data allow at most $|w|=0.246$\,km\,s$^{-1}$ or $|z|=290$\,au, each evaluated with the other coordinate set to zero. The measurement of $w$ must account for the different photospheric shifts of the two stars.
+
+The Gaia spectroscopic mass of A and the XP mass of B sum to $1.547\,M_\odot$. B is 0.60\,mag brighter in $G$ than the median of 2\,616 nearby stars within 0.05\,mag in $G_{\rm BP}-G_{\rm RP}$. About 8 per cent of these stars are at least as bright. Deacon et al.\ already reported a short spectrophotometric distance for B. Applying the relation of Mann et al.\ (2019) to $M_{K_s}=8.175$ gives $0.166\,M_\odot$ for a single star and $0.241\,M_\odot$ in total for two equal sources. The latter raises the combined mass to $1.610\,M_\odot$, barely enough at the nominal projected speed. Using the XP mass for A instead lowers its adopted mass by $0.137\,M_\odot$. Unresolved multiplicity, the stellar mass scale and a departure of the photocentre motion from the barycentric motion remain degenerate.
+
+\newpage
+\sect{4}{Reconstructing the passage}
+For each star we drew correlated astrometric errors and took the inverse parallax as the distance. We multiplied the transverse speed by $1+v_r/c$ and propagated each state to the emission epoch of A by adding $\boldsymbol v_i(d_i-d_{\rm A})/c$ to its position. Lookback times include the 153\,yr of light travel from A to the observer at J2017.5. For B we drew a depth about A and a relative radial velocity from zero-centred Gaussians with widths 1\,250\,au and 0.5\,km\,s$^{-1}$. These choices describe the scale of missing information. They impose no binding constraint.
+
+The three adopted masses in solar units were $1.369\pm0.044$, $0.178\pm0.012$ and $0.765\pm0.030$. We solved the relative Kepler problem of A and B in universal variables, including positive energies, and minimised their separate distances to C. For the motion of the A--B barycentre relative to C we added $(t^2\boldsymbol r/2+t^3\boldsymbol v/6)$ acted on by a constant Galactic tidal tensor. Its diagonal in local Galactic axes is $(28^2,-28^2,-74^2)$ in squared km\,s$^{-1}$\,kpc$^{-1}$. This local approximation suffices over the short arc considered here.
+
+\fig{2}{sensitivity}{Medians and central 95 per cent ranges for the A--C passage. Each blue row uses 12\,000 draws. Orange rows retain negative A--B energies, with additional isotropic velocity dispersions of 0, 0.2 or 0.5\,km\,s$^{-1}$ per coordinate for A. The dotted line marks the screening distance. Rows are sensitivity tests with different assumptions.}
+
+The first two rows use the ground-based velocities with their observed scatters and the Gaia velocities with their formal errors, respectively. For the third we subtracted a gravitational shift $0.636\,M/R$ and a convective term $b[0.258((T_{\rm eff}-4400\,{\rm K})/1000\,{\rm K})^3+0.233]$ in km\,s$^{-1}$, following the prescription explored by Gaia Collaboration et al.\ (2026). We used $b=-0.25\pm0.06$, a 100\,K temperature dispersion, and radii $1.936\pm0.070$ and $0.840\pm0.050$ in solar units. The applicability of this prescription to the masks used for A and C is uncertain. Some shifts may already be absorbed into the catalogue calibration.
+
+\newpage
+\sect{5}{Two different timescales}
+We allowed a common offset of 0.10\,km\,s$^{-1}$ and independent offsets of 0.15\,km\,s$^{-1}$ (Gaussian standard deviations) in the shift model. The resulting passage is at $197.93$ (197.05--198.80)\,kyr and $0.072$ (0.028--0.155)\,pc. Increasing the independent velocity terms to 0.50\,km\,s$^{-1}$, adding independent 0.02\,mas parallax terms for A and C and perturbing $\mu_{\alpha*}$ of A by 0.05\,mas\,yr$^{-1}$ gives $0.108$ (0.029--0.323)\,pc. Using B's own parallax and a 2\,km\,s$^{-1}$ radial dispersion gives a median of 0.068\,pc.
+
+As a numerical check we integrated all three mutual accelerations and the same tidal field with DOP853. Over 45 configurations spanning three velocity scales, five depths and three radial differences, plus 32 bound draws, the A--C minima agreed with the fast calculation to within 0.5\,au. This checks the integration at those points. Uncertainty in the initial velocities is far larger.
+
+\tabletop{2}{The most recent pericentre of B relative to A, conditional on negative energy.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Assumption & Retained / drawn & Pericentre (au) & Lookback (kyr)\\
+\midrule
+Adopted masses & 656 / 240\,000 & 197 (185--275) & 3.32 (3.27--3.54)\\
+Equal pair at B & 2\,504 / 100\,000 & 201 (182--312) & 3.32 (3.25--3.64)\\
+A offset, 0.05\,km\,s$^{-1}$ & 2\,572 / 100\,000 & 225 (142--461) & 3.52 (3.27--4.28)\\
+A offset, 0.20\,km\,s$^{-1}$ & 7\,673 / 60\,000 & 319 (49--1\,282) & 4.09 (3.19--7.05)\\
+\bottomrule
+\end{tabular*}
+\tnote{Entries give medians and central 95 per cent ranges. Velocity offsets are independent Gaussian dispersions per coordinate. The fractions depend on the sampling distributions and cannot be read as probabilities of binding.}
+\tableend
+\noindent
+Only a small tail of the adopted draws yields a bound orbit. In that tail A and B are receding from one another on nearly parabolic orbits (median $e=0.997$). We computed the elapsed time from the eccentric anomaly using $(E-e\sin E)\sqrt{a^3/GM}$. A direct two-body integration recovered the same pericentres in 30 test cases. The short timescale follows from the projected outward motion. It depends strongly on whether Gaia tracks the centres of mass. No causal connection with the much earlier passage of C follows from these calculations.
+
+A geometric check illustrates what it would take to remove the encounter. At fixed separation $r$, velocities grazing a sphere of radius $D$ form a cone of half-angle $\alpha=\arcsin(D/r)$. For a receding pair with velocity at angle $\theta<\alpha$ to the separation vector, the shortest change to reach that cone is $v\sin(\alpha-\theta)$. In the rectilinear shift model for the A--B centre and C, with B at the distance and radial velocity of A, it takes only 0.11\,km\,s$^{-1}$ to miss 0.1\,pc, but 2.09\,km\,s$^{-1}$ to miss 0.5\,pc. These are geometric margins at one initial state, independent of the sampling weights.
+
+The date of the A--C encounter is the best constrained result. A precise miss distance, an orbital period for B and an attribution of the velocity drift remain open. A differential velocity for B accurate to better than 0.1\,km\,s$^{-1}$ would test the narrow range allowed by the bound solutions. A search for close companions and a longer astrometric baseline would test the assumption that the measured transverse velocities are barycentric.
+
+\newpage
+\head{Data and reproducibility}{data}
+The source identifiers in Table~1 specify the astrometry. We used the Gaia DR4 source, astrophysical parameter and RVS products (Blomme et al.\ 2026, Sartoretti et al.\ 2026), the Gaia Catalogue of Nearby Stars, and 2MASS photometry. The ground velocities are from VizieR J/A+A/616/A7. The two HIRES reductions are J/ApJS/255/8 and J/A+A/702/A68. ESO archive identifiers, observing dates and cross-correlation measurements are included in the accompanying tables.
+
+The analysis files accompanying this draft contain the query manifests, measurement tables, random seeds, comparison stars, numerical checks and the scripts used to produce both figures. The target was selected before the tests of multiplicity and velocity stability. All ranges quoted here describe the specified experiments. We have neither fitted a population prior for wide orbits nor corrected the selection of the closest nominal pair. No frequency of close passages can be inferred from this example.
+
+\sub{Acknowledgements}
+This work uses data from the European Space Agency mission Gaia, processed by the Gaia Data Processing and Analysis Consortium, and data products of the Two Micron All Sky Survey. It makes use of the ESO Science Archive Facility, the California Legacy Survey, and the SIMBAD and VizieR services operated at CDS, Strasbourg.
+
+\sub{Use of generative AI}
+Codex using GPT-6.2 Astra assisted with the literature search, data retrieval, software implementation, numerical checks, figures and preparation of this draft.
+
+\vspace{15pt}
+\head{References}{references}
+{\small
+\entry{https://arxiv.org/abs/2612.04042}{Blomme, R., et al. 2026, Gaia DR4 epoch RVS spectra and velocities, arXiv:2612.04042}
+\entry{https://arxiv.org/abs/2105.11662}{Brandt, T. D. 2021, ApJS, 254, 42}
+\entry{https://arxiv.org/abs/1407.2938}{Deacon, N. R., et al. 2014, ApJ, 792, 119}
+\entry{https://arxiv.org/abs/2012.02061}{Gaia Collaboration, Smart, R. L., et al. 2021, A\&A, 649, A6}
+\entry{https://arxiv.org/abs/2612.03619}{Gaia Collaboration, Kervella, P., et al. 2026, Dynamics of the nearest stars, arXiv:2612.03619}
+\entry{https://arxiv.org/abs/2112.00852}{Hansen, B. M. S. 2022, Unbound close stellar encounters in the solar neighborhood, arXiv:2112.00852}
+\entry{https://arxiv.org/abs/1811.06938}{Mann, A. W., et al. 2019, ApJ, 871, 63}
+\entry{https://arxiv.org/abs/2105.11583}{Rosenthal, L. J., et al. 2021, ApJS, 255, 8}
+\entry{https://arxiv.org/abs/2612.05093}{Sartoretti, P., et al. 2026, Gaia DR4 RVS data products, arXiv:2612.05093}
+\entry{https://arxiv.org/abs/1804.09370}{Soubiran, C., et al. 2018, A\&A, 616, A7}
+\entry{https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/A+A/702/A68}{Teklu, J. T., et al. 2025, A\&A, 702, A68}
+}
+\end{document}
